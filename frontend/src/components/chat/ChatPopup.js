@@ -48,9 +48,46 @@ function ChatPopup({ isOpen, onClose, role, userName }) {
       });
     };
 
-    // Listen for all participants (broadcasted to all users)
+    // Listen for all participants (broadcasted to all users) - this is the source of truth for real-time updates
     const handleChatParticipants = (data) => {
-      setParticipants(data);
+      console.log('Received chat:participants event:', data, 'Current role:', role);
+      if (data && Array.isArray(data)) {
+        // For teachers, we need to preserve socketId if we have it
+        if (role === 'teacher') {
+          setParticipants(prev => {
+            console.log('Updating participants for teacher. Previous:', prev, 'New:', data);
+            // Create a map of existing socketIds
+            const socketIdMap = new Map();
+            prev.forEach(p => {
+              if (p.role === 'student' && p.socketId) {
+                socketIdMap.set(p.name, p.socketId);
+              }
+            });
+            
+            // Update with new broadcast data, preserving socketIds where possible
+            const updated = data.map(p => {
+              if (p.role === 'student' && socketIdMap.has(p.name)) {
+                return { ...p, socketId: socketIdMap.get(p.name) };
+              }
+              return p;
+            });
+            
+            console.log('Updated participants list:', updated);
+            return updated;
+          });
+          
+          // Request fresh students list to get socketIds for any remaining students (but don't override the list)
+          if (socket && socket.connected) {
+            setTimeout(() => {
+              socket.emit('teacher:getStudents');
+            }, 200);
+          }
+        } else {
+          // For students, just update directly
+          console.log('Updating participants for student:', data);
+          setParticipants(data);
+        }
+      }
     };
 
     socket.on('chat:message', handleChatMessage);
@@ -87,16 +124,46 @@ function ChatPopup({ isOpen, onClose, role, userName }) {
       setMessages(history || []);
     };
 
-    // Listen for participants list (for teacher)
+    // Listen for participants list (for teacher) - ONLY used to add socketIds, NEVER rebuilds the list
     const handleStudentsList = (studentList) => {
       if (role === 'teacher') {
-        const teacherParticipant = { name: 'Teacher', role: 'teacher' };
-        const studentParticipants = studentList.map(s => ({ 
-          name: s.name, 
-          role: 'student',
-          socketId: s.socketId 
-        }));
-        setParticipants([teacherParticipant, ...studentParticipants]);
+        console.log('Received students:list event:', studentList);
+        // Create a map of socketIds by student name
+        const socketIdMap = new Map();
+        studentList.forEach(s => {
+          socketIdMap.set(s.name, s.socketId);
+        });
+        
+        // CRITICAL: Only add socketIds to existing participants, NEVER rebuild the list
+        // chat:participants is the ONLY source of truth for who is in the list
+        setParticipants(prev => {
+          console.log('handleStudentsList - Previous participants:', prev);
+          
+          // If list is empty, don't rebuild - wait for chat:participants
+          if (prev.length === 0) {
+            console.log('Participants list is empty, waiting for chat:participants');
+            return prev;
+          }
+          
+          // Only update socketIds for existing participants
+          const updated = prev.map(p => {
+            if (p.role === 'student' && socketIdMap.has(p.name) && !p.socketId) {
+              console.log(`Adding socketId for ${p.name}:`, socketIdMap.get(p.name));
+              return { ...p, socketId: socketIdMap.get(p.name) };
+            }
+            return p;
+          });
+          
+          // Only return updated if something actually changed
+          const hasChanges = updated.some((p, i) => p.socketId !== prev[i]?.socketId);
+          if (hasChanges) {
+            console.log('handleStudentsList - Updated participants with socketIds:', updated);
+            return updated;
+          }
+          
+          console.log('No socketId changes, keeping existing list');
+          return prev;
+        });
       }
     };
 
