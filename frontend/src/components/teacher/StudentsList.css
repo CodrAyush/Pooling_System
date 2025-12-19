@@ -1,0 +1,88 @@
+.students-list {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.students-list h2 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.no-students {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+}
+
+.students-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.student-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.student-item:hover {
+  background: #e9ecef;
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.student-name {
+  font-weight: 500;
+  color: #333;
+  font-size: 1rem;
+}
+
+.student-status {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.student-status.answered {
+  color: #28a745;
+}
+
+.student-status.pending {
+  color: #ffc107;
+}
+
+.remove-student-btn {
+  background: #ff4757;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+
+.remove-student-btn:hover {
+  background: #ff3838;
+}
+

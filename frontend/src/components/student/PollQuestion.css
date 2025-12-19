@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap');
+
+.poll-question-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background: white;
+  overflow: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1440px) {
+  .poll-question-wrapper {
+    transform: scale(0.95);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 1280px) {
+  .poll-question-wrapper {
+    transform: scale(0.85);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 1024px) {
+  .poll-question-wrapper {
+    transform: scale(0.75);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 768px) {
+  .poll-question-wrapper {
+    transform: none;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 30px;
+    padding-top: 60px;
+  }
+
+  .poll-question-wrapper > div,
+  .poll-question-wrapper > button {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 727px;
+    margin: 0 !important;
+  }
+
+  .poll-question-wrapper > div:nth-child(1) {
+    /* Question Number and Timer Container */
+    max-width: 100%;
+    width: 100% !important;
+    margin-bottom: 20px;
+    position: relative !important;
+  }
+
+  .poll-question-wrapper > div:nth-child(2) {
+    /* Question Card */
+    max-width: 100%;
+    width: 100% !important;
+  }
+
+  .poll-question-wrapper > button {
+    /* Submit Button */
+    max-width: 233.93px;
+    width: 100% !important;
+    margin-top: 30px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .poll-question-wrapper {
+    padding: 30px 15px;
+    gap: 20px;
+  }
+
+  .poll-question-wrapper > div[style*="fontSize: 22"] {
+    font-size: 18px !important;
+  }
+
+  .poll-question-wrapper > div[style*="fontSize: 17"] {
+    font-size: 15px !important;
+  }
+}

@@ -1,0 +1,222 @@
+.student-view {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding: 20px;
+}
+
+.student-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: white;
+  padding: 20px 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.student-header h1 {
+  font-size: 2rem;
+  color: #333;
+  margin: 0 0 5px 0;
+}
+
+.student-name-display {
+  color: #666;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.connection-status {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.connection-status.connected {
+  background: #d4edda;
+  color: #155724;
+}
+
+.connection-status.disconnected {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #dc3545;
+}
+
+.student-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.waiting-message {
+  background: white;
+  border-radius: 12px;
+  padding: 60px 40px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.waiting-message h2 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+.waiting-message p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.kicked-out-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  padding: 20px;
+}
+
+.kicked-out-message {
+  background: white;
+  border-radius: 20px;
+  padding: 60px 50px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kicked-out-icon {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+
+.kicked-out-message h2 {
+  font-size: 2rem;
+  color: #dc3545;
+  margin: 0 0 15px 0;
+  font-weight: 700;
+}
+
+.kicked-out-text {
+  font-size: 1.2rem;
+  color: #333;
+  margin: 0 0 10px 0;
+  font-weight: 500;
+}
+
+.kicked-out-subtext {
+  font-size: 1rem;
+  color: #666;
+  margin: 0 0 30px 0;
+}
+
+.kicked-out-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kicked-out-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.student-waiting-screen {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background: white;
+  overflow: auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive adjustments for waiting screen */
+@media (max-width: 768px) {
+  .student-waiting-screen > div {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    margin: 30px auto;
+    width: 90% !important;
+  }
+
+  .student-waiting-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    gap: 30px;
+  }
+
+  .student-waiting-screen > div:nth-child(1) {
+    /* Badge */
+    max-width: 134px;
+    margin-bottom: 20px;
+  }
+
+  .student-waiting-screen > div:nth-child(2) {
+    /* Loading indicator */
+    max-width: 57px;
+    margin: 20px 0;
+  }
+
+  .student-waiting-screen > div:nth-child(3) {
+    /* Message */
+    width: 100% !important;
+    max-width: 737px;
+    font-size: 24px !important;
+  }
+}
+

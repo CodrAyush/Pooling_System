@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap');
+
+.poll-results-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background: white;
+  overflow: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1440px) {
+  .poll-results-wrapper {
+    transform: scale(0.95);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 1280px) {
+  .poll-results-wrapper {
+    transform: scale(0.85);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 1024px) {
+  .poll-results-wrapper {
+    transform: scale(0.75);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 768px) {
+  .poll-results-wrapper {
+    transform: none;
+    padding: 40px 20px;
+  }
+
+  .poll-results-wrapper > div {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 727px;
+    margin: 20px auto;
+  }
+}

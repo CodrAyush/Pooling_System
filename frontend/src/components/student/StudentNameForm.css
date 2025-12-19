@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap');
+
+/* Base responsive adjustments */
+@media (max-width: 1440px) {
+  /* Scale down for smaller screens */
+  .student-name-form-wrapper {
+    transform: scale(0.95);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 1280px) {
+  .student-name-form-wrapper {
+    transform: scale(0.85);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 1024px) {
+  .student-name-form-wrapper {
+    transform: scale(0.75);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-name-form-wrapper {
+    transform: none;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 30px;
+    padding-top: 60px;
+  }
+
+  .student-name-form-wrapper > div,
+  .student-name-form-wrapper > button {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 507px;
+    margin: 0 !important;
+  }
+
+  .student-name-form-wrapper > div:nth-child(1) {
+    /* Badge */
+    max-width: 134px;
+    margin-bottom: 10px;
+  }
+
+  .student-name-form-wrapper > div:nth-child(2) {
+    /* Description */
+    max-width: 100%;
+    text-align: center;
+    height: auto !important;
+    padding: 0 20px;
+  }
+
+  .student-name-form-wrapper > div:nth-child(3) {
+    /* Name Input */
+    max-width: 100%;
+  }
+
+  .student-name-form-wrapper > div:nth-child(4) {
+    /* Header */
+    max-width: 100%;
+    width: 100% !important;
+  }
+
+  .student-name-form-wrapper > button {
+    /* Continue Button */
+    max-width: 233.93px;
+    width: 100% !important;
+    margin-top: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-name-form-wrapper {
+    padding: 30px 15px;
+    gap: 25px;
+  }
+
+  .student-name-form-wrapper > div[style*="fontSize: 40"] span {
+    font-size: 28px !important;
+  }
+
+  .student-name-form-wrapper > div[style*="fontSize: 19"] {
+    font-size: 16px !important;
+    line-height: 22px !important;
+  }
+}
